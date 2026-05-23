@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuímicaLab Pro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a, #0ea5e9);
+      min-height: 100vh;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #facc15;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #e2e8f0;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      padding: 30px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 25px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      transition: 0.4s;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    }
+
+    .card h2 {
+      margin-bottom: 18px;
+      color: #fcd34d;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.85);
+      font-size: 1rem;
+      color: #111827;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #22c55e, #06b6d4);
+      transform: scale(1.03);
+    }
+
+    .resultado {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.15);
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.1rem;
+      color: #fff;
+      min-height: 60px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #f8fafc;
+      background: rgba(0,0,0,0.2);
+      margin-top: 20px;
+    }
+
+    .formula {
+      margin-top: 10px;
+      padding: 10px;
+      background: rgba(255,255,255,0.08);
+      border-left: 5px solid #facc15;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    @media(max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1> QuímicaLab Pro</h1>
+  <p>Aplicativo Inteligente para Cálculos Químicos Avançados</p>
+</header>
+
+<div class="container">
+
+  <!-- pH -->
+  <div class="card">
+    <h2> Calculadora de pH</h2>
+
+    <label>Concentração de H⁺ (mol/L)</label>
+    <input type="number" id="hplus" step="any" placeholder="Ex: 0.001">
+
+    <button onclick="calcularPH()">Calcular pH</button>
+
+    <div class="formula">
+      Fórmula: pH = -log[H⁺]
+    </div>
+
+    <div class="resultado" id="resultadoPH"></div>
+  </div>
+
+  <!-- Ka e Kb -->
+  <div class="card">
+    <h2> Constante de Ionização</h2>
+
+    <label>Tipo</label>
+    <select id="tipoConstante">
+      <option value="ka">Ka (Ácido)</option>
+      <option value="kb">Kb (Base)</option>
+    </select>
+
+    <label>[Produtos]</label>
+    <input type="number" id="produto" step="any" placeholder="Ex: 0.02">
+
+    <label>[Reagente]</label>
+    <input type="number" id="reagente" step="any" placeholder="Ex: 0.10">
+
+    <button onclick="calcularConstante()">Calcular</button>
+
+    <div class="formula">
+      Fórmula: Ka ou Kb = [Produtos]² / [Reagente]
+    </div>
+
+    <div class="resultado" id="resultadoConstante"></div>
+  </div>
+
+  <!-- Velocidade Média -->
+  <div class="card">
+    <h2> Velocidade Média da Reação</h2>
+
+    <label>Variação da concentração (ΔC)</label>
+    <input type="number" id="deltaC" step="any" placeholder="Ex: 0.5">
+
+    <label>Variação do tempo (Δt)</label>
+    <input type="number" id="deltaT" step="any" placeholder="Ex: 10">
+
+    <button onclick="calcularVelocidade()">Calcular Velocidade</button>
+
+    <div class="formula">
+      Fórmula: Vm = ΔC / Δt
+    </div>
+
+    <div class="resultado" id="resultadoVelocidade"></div>
+  </div>
+
+  <!-- Equilíbrio -->
+  <div class="card">
+    <h2>Constante de Equilíbrio</h2>
+
+    <label>[Produtos]</label>
+    <input type="number" id="produtosEq" step="any" placeholder="Ex: 0.4">
+
+    <label>[Reagentes]</label>
+    <input type="number" id="reagentesEq" step="any" placeholder="Ex: 0.1">
+
+    <button onclick="calcularEquilibrio()">Calcular Kc</button>
+
+    <div class="formula">
+      Fórmula: Kc = [Produtos] / [Reagentes]
+    </div>
+
+    <div class="resultado" id="resultadoEquilibrio"></div>
+  </div>
+
+</div>
+
+<footer>
+  <br><br>
+  <strong>dr. Joaquim Chipanga</strong><br>
+  Licenciado em Ensino de Química e Gestão de Laboratórios-Químicos
+</footer>
+
+<script>
+
+  function calcularPH() {
+    let h = parseFloat(document.getElementById('hplus').value);
+
+    if(h <= 0 || isNaN(h)) {
+      document.getElementById('resultadoPH').innerHTML = '⚠️ Insira um valor válido';
+      return;
+    }
+
+    let ph = -Math.log10(h);
+
+    let classificacao = '';
+
+    if(ph < 7) {
+      classificacao = 'Ácido';
+    } else if(ph === 7) {
+      classificacao = 'Neutro';
+    } else {
+      classificacao = 'Básico';
+    }
+
+    document.getElementById('resultadoPH').innerHTML = `
+      pH = <strong>${ph.toFixed(2)}</strong><br>
+      Classificação: <strong>${classificacao}</strong>
+    `;
+  }
+
+
+  function calcularConstante() {
+    let tipo = document.getElementById('tipoConstante').value;
+    let produto = parseFloat(document.getElementById('produto').value);
+    let reagente = parseFloat(document.getElementById('reagente').value);
+
+    if(produto <= 0 || reagente <= 0 || isNaN(produto) || isNaN(reagente)) {
+      document.getElementById('resultadoConstante').innerHTML = '⚠️ Valores inválidos';
+      return;
+    }
+
+    let constante = (produto * produto) / reagente;
+
+    document.getElementById('resultadoConstante').innerHTML = `
+      ${tipo.toUpperCase()} = <strong>${constante.toExponential(3)}</strong>
+    `;
+  }
+
+
+  function calcularVelocidade() {
+    let dc = parseFloat(document.getElementById('deltaC').value);
+    let dt = parseFloat(document.getElementById('deltaT').value);
+
+    if(dt <= 0 || isNaN(dc) || isNaN(dt)) {
+      document.getElementById('resultadoVelocidade').innerHTML = '⚠️ Valores inválidos';
+      return;
+    }
+
+    let velocidade = dc / dt;
+
+    document.getElementById('resultadoVelocidade').innerHTML = `
+      Vm = <strong>${velocidade.toFixed(4)}</strong> mol/L.s
+    `;
+  }
+
+
+  function calcularEquilibrio() {
+    let produtos = parseFloat(document.getElementById('produtosEq').value);
+    let reagentes = parseFloat(document.getElementById('reagentesEq').value);
+
+    if(produtos <= 0 || reagentes <= 0 || isNaN(produtos) || isNaN(reagentes)) {
+      document.getElementById('resultadoEquilibrio').innerHTML = '⚠️ Valores inválidos';
+      return;
+    }
+
+    let kc = produtos / reagentes;
+
+    let interpretacao = '';
+
+    if(kc > 1) {
+      interpretacao = 'Equilíbrio favorece os produtos';
+    } else if(kc < 1) {
+      interpretacao = 'Equilíbrio favorece os reagentes';
+    } else {
+      interpretacao = 'Sistema equilibrado';
+    }
+
+    document.getElementById('resultadoEquilibrio').innerHTML = `
+      Kc = <strong>${kc.toFixed(3)}</strong><br>
+      ${interpretacao}
+    `;
+  }
+
+</script>
+
+<!-- =====================================================
+EXEMPLO DE INTEGRAÇÃO COM PYTHON (FLASK)
+===================================================== -->
+
+<!--
+
+# app.py
+
+from flask import Flask, request, jsonify
+import math
+
+app = Flask(__name__)
+
+@app.route('/calcular_ph', methods=['POST'])
+def calcular_ph():
+    dados = request.json
+    h = float(dados['h'])
+
+    ph = -math.log10(h)
+
+    return jsonify({
+        'ph': round(ph, 2)
+    })
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
+=====================================================
+COMO EXECUTAR:
+1. Instale Python
+2. Instale Flask:
+   pip install flask
+3. Execute:
+   python app.py
+=====================================================
+
+-->
+
+</body>
+</html>
